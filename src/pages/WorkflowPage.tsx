@@ -506,7 +506,56 @@ export default function WorkflowPage() {
             {running ? <Square className="h-3 w-3" /> : <Play className="h-3 w-3" />}
             {running ? "Stop" : "Run"}
           </Button>
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={() => setExportOpen(true)}
+            className="gap-1.5 text-xs"
+          >
+            <FileJson className="h-3 w-3" />
+            Eksport ComfyUI
+          </Button>
         </div>
+
+        <Dialog open={exportOpen} onOpenChange={setExportOpen}>
+          <DialogContent className="max-w-2xl max-h-[85vh] flex flex-col">
+            <DialogHeader>
+              <DialogTitle className="flex items-center gap-2">
+                <FileJson className="h-4 w-4" />
+                Eksport do ComfyUI (API JSON)
+              </DialogTitle>
+            </DialogHeader>
+            <p className="text-xs text-muted-foreground">
+              Podgląd dokładnych wartości, które trafią do pól ComfyUI. Plik możesz wczytać przez API <code>/prompt</code>.
+            </p>
+            <pre className="flex-1 min-h-0 overflow-auto rounded-md bg-muted p-3 text-[11px] font-mono leading-relaxed">
+              {JSON.stringify(toComfyUIJson(nodes, conns), null, 2)}
+            </pre>
+            <div className="flex justify-end gap-2">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => {
+                  navigator.clipboard.writeText(JSON.stringify(toComfyUIJson(nodes, conns), null, 2));
+                  toast.success("Skopiowano JSON do schowka");
+                }}
+              >
+                Kopiuj
+              </Button>
+              <Button
+                size="sm"
+                className="gap-1.5"
+                onClick={() => {
+                  downloadComfyJson(nodes, conns);
+                  toast.success("Pobrano workflow-comfyui.json");
+                }}
+              >
+                <Download className="h-3 w-3" />
+                Pobierz JSON
+              </Button>
+            </div>
+          </DialogContent>
+        </Dialog>
 
         <WorkflowToolbar />
 
