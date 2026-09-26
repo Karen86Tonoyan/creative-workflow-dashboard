@@ -186,6 +186,7 @@ export default function WorkflowPage() {
   const nodeMap = Object.fromEntries(nodes.map((n) => [n.id, n]));
   const [activeNode, setActiveNode] = useState<string>("4");
   const [running, setRunning] = useState(false);
+  const [exportOpen, setExportOpen] = useState(false);
   const [contextMenu, setContextMenu] = useState<{ x: number; y: number } | null>(null);
   const canvasRef = useRef<HTMLDivElement>(null);
   const [dragging, setDragging] = useState<{ id: string; offsetX: number; offsetY: number } | null>(null);
