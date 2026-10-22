@@ -17,5 +17,10 @@ export default defineConfig(({ mode }) => ({
           alias: {
                   "@": path.resolve(__dirname, "./src"),
           },
+          // Single React instance — prevents "Cannot read properties of null (reading 'useRef')"
+          dedupe: ["react", "react-dom", "react/jsx-runtime"],
+    },
+    optimizeDeps: {
+          include: ["react", "react-dom", "react/jsx-runtime"],
     },
 }));
